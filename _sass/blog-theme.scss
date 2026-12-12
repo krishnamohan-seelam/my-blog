@@ -24,7 +24,9 @@
 @import "components/share";
 @import "components/search";
 @import "components/agent-trace";
+@import "components/digest-card";
 
 // ── 5. Page Layouts ──────────────────────────────────────────
 @import "layout/home";
 @import "layout/post";
+@import "layout/digest";

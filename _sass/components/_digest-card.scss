@@ -1,0 +1,86 @@
+/* ============================================================
+   Weekly Digest home-page card — _sass/components/_digest-card.scss
+   Full-width strip under the home hero (_includes/digest-card.html).
+   ============================================================ */
+
+.digest-card {
+  margin: 0 0 $sp-24;
+  padding: 1px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+}
+
+.digest-card__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $sp-24;
+  padding: $sp-24 28px;
+  border-radius: calc(var(--radius-lg) - 1px);
+  background: var(--bg-subtle);
+
+  @media (max-width: $bp-mobile) {
+    padding: $sp-24 $sp-16;
+  }
+}
+
+.digest-card__intro {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.digest-card__kicker {
+  margin: 0 0 $sp-8;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+.digest-card__title {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.25;
+  color: var(--heading-color);
+
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover { color: var(--accent-text); }
+  }
+}
+
+.digest-card__meta {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.digest-card__list {
+  flex: 2 1 380px;
+  min-width: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: $sp-10;
+
+  li {
+    display: flex;
+    gap: $sp-12;
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--text);
+  }
+}
+
+.digest-card__num {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--accent-text);
+  flex-shrink: 0;
+}

@@ -1,0 +1,27 @@
+{% comment %}
+  digest-card.html — "This week's digest" strip on the home page.
+  Shows the latest issue from the digests collection; renders nothing if there are none.
+{% endcomment %}
+{% assign latest_digest = site.digests | sort: 'date' | last %}
+{% if latest_digest %}
+{% if latest_digest.issue < 10 %}{% assign card_label = latest_digest.issue | prepend: '0' %}{% else %}{% assign card_label = latest_digest.issue %}{% endif %}
+<section class="digest-card" aria-labelledby="digest-card-title">
+  <div class="digest-card__inner">
+    <div class="digest-card__intro">
+      <p class="digest-card__kicker">This week's digest · Issue #{{ card_label }}</p>
+      <h2 id="digest-card-title" class="digest-card__title">
+        <a href="{{ latest_digest.url | relative_url }}">{{ latest_digest.title }}</a>
+      </h2>
+      <p class="digest-card__meta">{{ latest_digest.date | date: "%b %-d, %Y" }}{% if latest_digest.covers %} · Covers {{ latest_digest.covers }}{% endif %}</p>
+    </div>
+    {% if latest_digest.top3 %}
+    <ol class="digest-card__list">
+      {% for t in latest_digest.top3 %}
+      <li><span class="digest-card__num" aria-hidden="true">0{{ forloop.index }}</span>{{ t.headline }}</li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+    <a class="digest-button" href="{{ latest_digest.url | relative_url }}">Read issue <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endif %}

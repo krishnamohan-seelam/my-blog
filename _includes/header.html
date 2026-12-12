@@ -18,6 +18,12 @@
         </a>
       </li>
       <li>
+        <a href="{{ '/digest/' | relative_url }}"
+           {% if page.url contains '/digest' %}class="active" aria-current="page"{% endif %}>
+          Weekly Digest
+        </a>
+      </li>
+      <li>
         <a href="{{ '/tags' | relative_url }}"
            {% if page.url contains '/tags' %}class="active" aria-current="page"{% endif %}>
           Tags

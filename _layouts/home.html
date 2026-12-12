@@ -23,6 +23,12 @@ layout: default
     </div>
   </header>
 
+  <!-- Weekly Digest card (first page only) -->
+  {% assign home_page_num = paginator.page | default: 1 %}
+  {% if home_page_num == 1 %}
+    {% include digest-card.html %}
+  {% endif %}
+
   <!-- Tag Filter Chips -->
   {% assign all_tags = site.posts | map: 'tags' | join: ',' | split: ',' | uniq | sort %}
   {% if all_tags.size > 0 %}

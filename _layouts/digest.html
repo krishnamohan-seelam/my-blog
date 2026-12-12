@@ -1,0 +1,192 @@
+---
+layout: default
+---
+{% comment %}
+  digest.html — Weekly Digest issue page
+  Content lives in front matter (top3, sections, recommends, corrections).
+  See _skills/weekly-digest/SKILL.md for the schema.
+{% endcomment %}
+
+{% if page.issue < 10 %}{% assign issue_label = page.issue | prepend: '0' %}{% else %}{% assign issue_label = page.issue %}{% endif %}
+
+{% assign item_count = 0 %}
+{% assign word_total = 0 %}
+{% for sec in page.sections %}
+  {% assign item_count = item_count | plus: sec.items.size %}
+  {% for it in sec.items %}
+    {% assign item_words = it.headline | append: ' ' | append: it.summary | append: ' ' | append: it.why | number_of_words %}
+    {% assign word_total = word_total | plus: item_words %}
+  {% endfor %}
+{% endfor %}
+{% assign minutes = word_total | divided_by: 200 | plus: 1 %}
+
+<!-- Reading progress bar -->
+<div id="reading-progress" role="progressbar" aria-hidden="true"></div>
+
+<div class="digest">
+
+  <header class="digest-hero">
+    <p class="digest-kicker">
+      <a href="{{ '/digest/' | relative_url }}">Weekly Digest</a>
+      <span aria-hidden="true">·</span> Issue #{{ issue_label }}
+      <span aria-hidden="true">·</span> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%b %-d, %Y" }}</time>
+    </p>
+    <h1 class="digest-hero__title">{{ page.title }}</h1>
+    <p class="digest-hero__meta">
+      {% if page.covers %}Covers {{ page.covers }} · {% endif %}{{ item_count }} items · {{ minutes }} min read
+    </p>
+    {% if page.intro %}
+    <p class="digest-hero__intro">{{ page.intro | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+    {% endif %}
+  </header>
+
+  {% if page.corrections %}
+  <aside class="digest-corrections" aria-label="Corrections">
+    {% for c in page.corrections %}
+    <p><strong>Correction ({{ c.date | date: "%b %-d, %Y" }}):</strong> {{ c.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+    {% endfor %}
+  </aside>
+  {% endif %}
+
+  {% if page.top3 %}
+  <section class="digest-top3" aria-labelledby="top-3">
+    <h2 id="top-3" class="digest-section__title">Top 3 this week</h2>
+    <ol class="digest-top3__grid">
+      {% for t in page.top3 %}
+      <li class="digest-top3__card">
+        <div class="digest-top3__head">
+          <span class="digest-top3__num" aria-hidden="true">0{{ forloop.index }}</span>
+          {% if t.type %}{% include digest-chip.html type=t.type %}{% endif %}
+        </div>
+        <h3 class="digest-top3__title">
+          {% if t.anchor %}<a href="#{{ t.anchor }}">{{ t.headline }}</a>{% else %}{{ t.headline }}{% endif %}
+        </h3>
+        <p class="digest-top3__why">{{ t.why | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endif %}
+
+  {% if page.sections.size > 1 %}
+  <nav class="digest-toc" aria-label="In this issue">
+    <span class="digest-toc__label">In this issue</span>
+    <ul role="list">
+      {% for sec in page.sections %}
+      <li><a href="#{{ sec.title | slugify }}">{{ sec.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+
+  {% for sec in page.sections %}
+  {% assign sec_types = sec.items | map: 'type' | uniq %}
+  {% assign show_chips = false %}
+  {% if sec_types.size > 1 %}{% assign show_chips = true %}{% endif %}
+  <section class="digest-section" aria-labelledby="{{ sec.title | slugify }}">
+    <div class="digest-section__head">
+      <h2 id="{{ sec.title | slugify }}" class="digest-section__title">{{ sec.title }}</h2>
+      <span class="digest-section__count">{{ sec.items.size }} {% if sec.items.size == 1 %}item{% else %}items{% endif %}</span>
+    </div>
+
+    {% if sec.empty_note %}
+    <p class="digest-section__empty">{{ sec.empty_note }}</p>
+    {% endif %}
+
+    {% for it in sec.items %}
+    {% assign item_id = it.id | default: it.headline | slugify %}
+    <article class="digest-item" id="{{ item_id }}">
+      {% if show_chips and it.type %}{% include digest-chip.html type=it.type %}{% endif %}
+      <h3 class="digest-item__title">
+        {% if it.url %}<a href="{{ it.url }}" target="_blank" rel="noopener">{{ it.headline }}</a>{% else %}{{ it.headline }}{% endif %}
+      </h3>
+      <p class="digest-item__summary">{{ it.summary | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      {% if it.why %}
+      <p class="digest-item__why"><strong>Why it matters:</strong> {{ it.why | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+      {% endif %}
+      <p class="digest-item__meta">
+        {% if it.source %}<span>{{ it.source }}</span>{% endif %}
+        {% if it.date %}<span class="digest-item__sep" aria-hidden="true">·</span>
+          {% if it.worth_revisiting %}<span>Worth revisiting · {{ it.date | date: "%b %-d, %Y" }}</span>
+          {% else %}<time datetime="{{ it.date | date_to_xmlschema }}">{{ it.date | date: "%b %-d" }}</time>{% endif %}
+        {% endif %}
+        {% if it.url %}<span class="digest-item__sep" aria-hidden="true">·</span>
+          <a href="{{ it.url }}" target="_blank" rel="noopener">Read <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>
+        {% endif %}
+        {% for l in it.links %}<span class="digest-item__sep" aria-hidden="true">·</span>
+          <a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }} <span aria-hidden="true">↗</span></a>
+        {% endfor %}
+        {% if it.paywall %}<span class="digest-item__sep" aria-hidden="true">·</span>
+          <em class="digest-item__paywall">Subscription or sign-in needed</em>
+        {% endif %}
+      </p>
+    </article>
+    {% endfor %}
+
+    {% if sec.briefs %}
+    <div class="digest-briefs">
+      <h3 class="digest-briefs__title">Also this week</h3>
+      <ul role="list">
+        {% for b in sec.briefs %}
+        <li>
+          {{ b.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}
+          <span class="digest-briefs__meta">{% if b.date %}{{ b.date | date: "%b %-d" }} · {% endif %}<a href="{{ b.url }}" target="_blank" rel="noopener">Read <span aria-hidden="true">↗</span></a></span>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  {% if page.recommends and page.recommends.size > 0 %}
+  <section class="digest-recommends" aria-labelledby="krishna-recommends">
+    <img class="digest-recommends__avatar"
+         src="{{ site.author.avatar | default: '/assets/images/avatar.jpg' | relative_url }}"
+         alt="" width="52" height="52" loading="lazy">
+    <div class="digest-recommends__body">
+      <h2 id="krishna-recommends" class="digest-recommends__title">Krishna recommends</h2>
+      <ul>
+        {% for r in page.recommends %}
+        <li>{{ r.text | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% if r.url %} <a href="{{ r.url }}" target="_blank" rel="noopener">Read <span aria-hidden="true">↗</span></a>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </section>
+  {% endif %}
+
+  <footer class="digest-footer">
+    {% include share-buttons.html %}
+
+    <nav class="post-nav digest-footer__nav" aria-label="Issue navigation">
+      {% if page.previous %}
+      <a class="post-nav__item post-nav__item--prev" href="{{ page.previous.url | relative_url }}" rel="prev">
+        <span class="post-nav__label">← Previous issue</span>
+        <span class="post-nav__title">{{ page.previous.date | date: "%b %-d, %Y" }}</span>
+      </a>
+      {% else %}
+      <div class="post-nav__item post-nav__item--prev" aria-hidden="true"></div>
+      {% endif %}
+      {% if page.next %}
+      <a class="post-nav__item post-nav__item--next" href="{{ page.next.url | relative_url }}" rel="next">
+        <span class="post-nav__label">Next issue →</span>
+        <span class="post-nav__title">{{ page.next.date | date: "%b %-d, %Y" }}</span>
+      </a>
+      {% else %}
+      <a class="post-nav__item post-nav__item--next" href="{{ '/digest/' | relative_url }}">
+        <span class="post-nav__label">All issues →</span>
+        <span class="post-nav__title">Digest archive</span>
+      </a>
+      {% endif %}
+    </nav>
+
+    <div class="digest-footer__about">
+      <p class="digest-footer__disclosure">{{ site.digest.disclosure }}</p>
+      <a class="digest-footer__subscribe" href="{{ site.digest.feed_path | relative_url }}">Subscribe to the digest feed</a>
+    </div>
+  </footer>
+
+</div><!-- /.digest -->
+
+<button class="back-to-top" aria-label="Back to top" title="Back to top">↑</button>
+<script defer src="{{ '/assets/js/reading-progress.js' | relative_url }}"></script>

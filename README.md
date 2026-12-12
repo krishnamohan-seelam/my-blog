@@ -46,6 +46,7 @@ A technical blog covering hands-on tutorials and deep dives on:
 - 🏷️ **Tag index** — `/tags/` page listing all posts by tag
 - 📄 **Custom 404**
 - 📡 **Open Graph + Twitter Card + JSON-LD** SEO
+- 🗞️ **Weekly Digest** — `/digest/` section with a weekly roundup on agentic AI: issue pages, archive, home-page card, own RSS feed (`/feed/digests.xml`). Drafted by a scheduled Claude run as a pull request, reviewed and merged by Krishna
 - ♿ **Accessible & Color-Blind Friendly** — skip-link, aria labels, focus rings, semantic HTML, non-color dependent state indicators
 
 ---
@@ -75,6 +76,12 @@ description: "One-line summary for SEO and post card excerpt (optional)"
 cover_image: /assets/images/your-cover.jpg  # optional
 ---
 ```
+
+---
+
+## Weekly Digest
+
+Issues live in `_digests/YYYY-MM-DD-agentic-ai-digest.md`, one per Saturday. Content is in front matter (Top 3, sections, items). How an issue is written, checked and opened as a pull request is defined in [`_skills/weekly-digest/SKILL.md`](_skills/weekly-digest/SKILL.md); the watchlist of sources is [`_data/digest_sources.yml`](_data/digest_sources.yml).
 
 ---
 

@@ -1,0 +1,64 @@
+---
+layout: default
+title: Weekly Digest
+permalink: /digest/
+description: "A weekly roundup of what changed in agentic AI: releases, trends, what practitioners are saying, and patterns for working with coding agents."
+---
+{% assign issues = site.digests | sort: 'date' | reverse %}
+
+<div class="digest digest--landing">
+
+  <header class="digest-hero">
+    <p class="digest-kicker">Weekly Digest <span aria-hidden="true">·</span> Every Saturday</p>
+    <h1 class="digest-hero__title">{{ site.digest.title }}</h1>
+    <p class="digest-hero__intro">The week's releases, trends and practical patterns for building with AI agents and coding agents. Every item is summarised in plain words and links to its original source.</p>
+    <p class="digest-hero__meta">
+      {{ issues.size }} {% if issues.size == 1 %}issue{% else %}issues{% endif %} ·
+      <a href="{{ site.digest.feed_path | relative_url }}">Subscribe via RSS</a>
+    </p>
+  </header>
+
+  {% if issues.size > 0 %}
+  {% assign latest = issues.first %}
+  {% if latest.issue < 10 %}{% assign latest_label = latest.issue | prepend: '0' %}{% else %}{% assign latest_label = latest.issue %}{% endif %}
+
+  <section class="digest-latest" aria-labelledby="latest-issue">
+    <p class="digest-kicker">Latest <span aria-hidden="true">·</span> Issue #{{ latest_label }} <span aria-hidden="true">·</span> {{ latest.date | date: "%b %-d, %Y" }}</p>
+    <h2 id="latest-issue" class="digest-latest__title"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
+    {% if latest.covers %}<p class="digest-hero__meta">Covers {{ latest.covers }}</p>{% endif %}
+    {% if latest.top3 %}
+    <ol class="digest-latest__list">
+      {% for t in latest.top3 %}
+      <li>
+        <span class="digest-top3__num" aria-hidden="true">0{{ forloop.index }}</span>
+        <a href="{{ latest.url | relative_url }}{% if t.anchor %}#{{ t.anchor }}{% endif %}">{{ t.headline }}</a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+    <a class="digest-button" href="{{ latest.url | relative_url }}">Read issue <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section class="digest-archive" aria-labelledby="all-issues">
+    <div class="digest-section__head">
+      <h2 id="all-issues" class="digest-section__title">All issues</h2>
+      <span class="digest-section__count">{{ issues.size }}</span>
+    </div>
+    <ol class="digest-archive__list" role="list">
+      {% for d in issues %}
+      {% if d.issue < 10 %}{% assign d_label = d.issue | prepend: '0' %}{% else %}{% assign d_label = d.issue %}{% endif %}
+      <li class="digest-archive__row">
+        <time class="digest-archive__date" datetime="{{ d.date | date_to_xmlschema }}">{{ d.date | date: "%b %-d, %Y" }}</time>
+        <a class="digest-archive__link" href="{{ d.url | relative_url }}">
+          <span class="digest-archive__issue">Issue #{{ d_label }}</span>
+          <span class="digest-archive__headline">{% if d.top3 %}{{ d.top3.first.headline }}{% else %}{{ d.title }}{% endif %}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% else %}
+  <p class="digest-section__empty">The first issue is on its way.</p>
+  {% endif %}
+
+</div>

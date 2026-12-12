@@ -1,0 +1,6 @@
+{% comment %}
+  digest-chip.html — quiet type chip (dot + mono label) for Weekly Digest items.
+  Usage: {% include digest-chip.html type="Release" %}
+  Known types: Release, Pattern, Paper, Repo, Post, Talk, Guide, Tool.
+{% endcomment %}
+<span class="digest-chip digest-chip--{{ include.type | downcase }}"><span class="digest-chip__dot" aria-hidden="true"></span>{{ include.type }}</span>

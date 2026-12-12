@@ -53,6 +53,10 @@ cover_image: /assets/images/your-cover.jpg   # optional; falls back to gradient
 
 For structure, tone, and formatting conventions (canonical section outline, front-matter conventions, SVG/mermaid diagram embedding, table styles, cross-post linking pattern, references table), follow `.agents/skills/createblog/SKILL.md` — it encodes the established house style in detail and should be treated as authoritative for post-writing tasks.
 
+## Adding a Weekly Digest issue
+
+Issues are a separate Jekyll collection (`_digests/`, permalink `/digest/:year-:month-:day/`, layout `digest`), so they never appear in the post grid, tag chips or `/feed.xml`. Follow `_skills/weekly-digest/SKILL.md` (schema, sections, writing rules, checks, pull-request notes) and start from its `template.md`. Every issue needs an explicit `date:` (the Saturday it publishes) and `issue:` number. Never write the optional `recommends:` section yourself — it is Krishna's.
+
 ## Workspace conventions (`.agents/AGENTS.md`)
 
 - Use the project's `.venv` for any Python work (`pyscripts/`).

@@ -26,6 +26,25 @@ plugins:
   - jekyll-paginate
   - jekyll-seo-tag
 
+# Weekly Digest collection — issues live in _digests/, one file per week
+# URLs: /digest/YYYY-MM-DD/  (each issue needs an explicit `date:` in front matter)
+collections:
+  digests:
+    output: true
+    permalink: /digest/:year-:month-:day/
+
+# Weekly Digest settings (used by _layouts/digest.html and _pages/digest.html)
+digest:
+  title: "This week in agentic AI"
+  disclosure: "Researched and summarised with Claude's assistance, then reviewed and edited by Krishna."
+  feed_path: "/feed/digests.xml"
+
+# Separate RSS feed for the digest (posts keep /feed.xml)
+feed:
+  collections:
+    digests:
+      path: "/feed/digests.xml"
+
 # Pagination (jekyll-paginate v1)
 paginate: 6
 paginate_path: "/page/:num/"
@@ -62,6 +81,13 @@ defaults:
     values:
       layout: "post"
       author: "Krishna Mohan Seelam"
+  - scope:
+      path: ""
+      type: "digests"
+    values:
+      layout: "digest"
+      author: "Krishna Mohan Seelam"
+      cover_image: "/assets/images/digest-og.png"
 
 # Sass / SCSS configuration
 # Silence deprecation warnings from minima theme (uses legacy @import, lighten(), darken())

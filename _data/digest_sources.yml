@@ -1,0 +1,65 @@
+# Weekly Digest watchlist — who the weekly run checks first.
+# Edit freely: add a voice when a good one shows up in the pull-request notes,
+# remove one that has gone quiet. The run also discovers new voices each week.
+#
+# Fields: name, why (one line), where (main places they publish)
+
+practitioners:
+  - name: Addy Osmani
+    why: Agent files, harness engineering, AI-assisted engineering practice
+    where: [addyosmani.com/blog, oreilly.com/radar, x.com/addyosmani]
+  - name: Matt Pocock
+    why: Skills and workflows for coding agents (AI Hero)
+    where: [aihero.dev, github.com/mattpocock, x.com/mattpocockuk]
+  - name: Simon Willison
+    why: Hands-on LLM tooling, agents and security notes
+    where: [simonwillison.net]
+  - name: Hamel Husain
+    why: Evals, error analysis, trace review
+    where: [hamel.dev, maven.com]
+  - name: Shreya Shankar
+    why: Evals and LLM data processing research
+    where: [sh-reya.com, maven.com]
+  - name: Harrison Chase
+    why: Agent architecture, LangChain/LangGraph direction
+    where: [langchain.com/blog, x.com/hwchase17]
+  - name: swyx / Latent Space
+    why: AI engineering trends and interviews
+    where: [latent.space]
+  - name: Harper Reed
+    why: Practical coding-agent workflows
+    where: [harper.blog]
+  - name: Andrej Karpathy
+    why: Model and agent fundamentals
+    where: [karpathy.bearblog.dev, x.com/karpathy, youtube.com/@AndrejKarpathy]
+  - name: Eugene Yan
+    why: Applied LLM systems and evals
+    where: [eugeneyan.com]
+  - name: Chip Huyen
+    why: AI engineering systems
+    where: [huyenchip.com]
+
+labs_and_vendors:
+  - name: Anthropic
+    where: [anthropic.com/news, anthropic.com/engineering, claude.com/blog, claude.dev/blog, code.claude.com/docs/en/changelog]
+  - name: OpenAI
+    where: [openai.com/news, developers.openai.com/codex/changelog]
+  - name: Google
+    where: [blog.google, developers.googleblog.com, deepmind.google/discover/blog]
+  - name: GitHub / VS Code
+    where: [github.blog/changelog, code.visualstudio.com/updates]
+  - name: LangChain / LangGraph
+    where: [langchain.com/blog, docs.langchain.com, pypi.org/project/langgraph]
+  - name: Microsoft
+    where: [devblogs.microsoft.com/foundry]
+  - name: AWS
+    where: [aws.amazon.com/blogs/machine-learning]
+
+topics:
+  - Agent harness design and context engineering
+  - Agent memory and persistent agents
+  - Multi-agent orchestration and governance
+  - MCP and agent identity / security
+  - Graph RAG and retrieval advances
+  - Evals and observability for agents
+  - Coding-agent workflows (AGENTS.md, CLAUDE.md, skills, review loops)
