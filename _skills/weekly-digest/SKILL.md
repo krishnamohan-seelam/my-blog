@@ -13,7 +13,7 @@ format here, by pull request, not in the scheduled task's prompt.
 
 - **Publish date**: the coming Saturday (or the date you were given). Call it `PUB`.
 - **Coverage window**: the 7 days ending the day before `PUB` (Saturday → Friday).
-  Issue #01 was the exception (covered Dec 5–12, published Sunday Dec 13).
+  Issue #01 covered Dec 5–12 and was published on Saturday Dec 12.
 - `_data/digest_sources.yml`: the watchlist of practitioners, labs and topics.
 - The last 4 files in `_digests/`: read them so nothing they covered is repeated.
 - `_skills/weekly-digest/template.md`: the front-matter skeleton.

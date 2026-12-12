@@ -1,8 +1,8 @@
 ---
 title: "This week in agentic AI"
-seo_title: "Agentic AI Digest #01 · Dec 13, 2026"
+seo_title: "Agentic AI Digest #01 · Dec 12, 2026"
 issue: 1
-date: 2026-12-13
+date: 2026-12-12
 covers: "Dec 5–12, 2026"
 description: "Issue #01: why old agent-harness scaffolding now costs more than it helps, persistent agents become a product category, and risk-based code review at Anthropic."
 tags: [Agentic AI, Coding Agents, Weekly Digest]
